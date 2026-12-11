@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDE HQ — Open-Source Developer Lab</title>
+  <meta name="description" content="MDE HQ is an open-source developer collective building Linux CLI automation, Arch/Hyprland dotfiles, client-side web utilities, and lightweight backend prototypes." />
+  <meta name="author" content="Muhammad Asad (mak-skb-786)" />
+  <meta property="og:title" content="MDE HQ — Open-Source Developer Lab" />
+  <meta property="og:description" content="Open-source Linux automation, Arch/Hyprland dotfiles, browser-side utilities, and lightweight web engineering." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #111827;
+      --bg-card: #151e2e;
+      --border: #243047;
+      --border-hover: #38bdf8;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --code-bg: #070a10;
+      --radius: 12px;
+      --max-w: 1120px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.06), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101a;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text) !important;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 3.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101a;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+      color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    /* Filter tabs */
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      list-style: none;
+      margin-top: 0.9rem;
+    }
+
+    .tech-list li {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .project-link {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    /* CLI Quick-Start */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .snippet-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .snippet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    pre {
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #d1fae5;
+    }
+
+    /* Stack / Architecture */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .principle-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .principle-card h3 {
+      font-size: 1.03rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .principle-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact */
+    .contact-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    footer {
+      padding: 2rem 0 2.75rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 0 2.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-badge">MDE</span>
+        <span>MDE HQ</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#quickstart">CLI Quick-Start</a>
+        <a href="#principles">Architecture</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/mak-skb-786" class="nav-cta" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Open-Source Developer Lab · Non-Commercial</span>
+        </div>
+        <h1>Minimal Linux Tooling, CLI Automation &amp; Web Utilities.</h1>
+        <p class="hero-sub">
+          <strong>MDE HQ</strong> is an independent open-source software collective maintained by Muhammad Asad (<code>mak-skb-786</code>). We build reproducible Arch/Hyprland workstation setups, client-side browser utilities, and zero-bloat backend prototypes.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Open-Source Projects</a>
+          <a href="#quickstart" class="btn btn-secondary">Read CLI Quick-Start</a>
+          <a href="https://github.com/mak-skb-786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Primary Focus</div>
+            <div class="stat-val">Linux &amp; CLI Tooling</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Web Engineering</div>
+            <div class="stat-val">Client-Side &amp; SQLite</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Licensing</div>
+            <div class="stat-val">100% Open Source (MIT)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Maintainer</div>
+            <div class="stat-val">@mak-skb-786</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Open-Source Projects</h2>
+            <p class="section-desc">Focused software modules built for speed, offline reliability, and clean maintainability.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="linux">Linux / CLI</button>
+            <button class="filter-btn" data-filter="web">Web Utilities</button>
+            <button class="filter-btn" data-filter="backend">Backend / Mobile</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="linux">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">linux / cli</span>
+              </div>
+              <h3>Arch &amp; Hyprland Dotfiles</h3>
+              <p>Modular Wayland desktop configuration featuring Hyprland keybindings, Waybar status scripts, systemd user services, and automated Arch Linux post-install shell provisioning.</p>
+              <ul class="tech-list">
+                <li>Bash</li>
+                <li>Hyprland</li>
+                <li>Wayland</li>
+                <li>systemd</li>
+              </ul>
+            </div>
+            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">Browse repositories →</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">web utilities</span>
+              </div>
+              <h3>Browser-Based Image &amp; PDF Utilities</h3>
+              <p>Zero-upload client-side toolkit that runs entirely in the browser using Canvas APIs and Web Workers for lossless image resizing, WebP/PNG conversion, and local PDF page manipulation.</p>
+              <ul class="tech-list">
+                <li>HTML5 Canvas</li>
+                <li>JavaScript</li>
+                <li>Web Workers</li>
+                <li>Zero-Server</li>
+              </ul>
+            </div>
+            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
+          </article>
+
+          <article class="project-card" data-category="backend">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">backend</span>
+              </div>
+              <h3>PHP &amp; SQLite Auth Prototypes</h3>
+              <p>Lightweight, single-binary-friendly authentication templates using PHP PDO with SQLite WAL mode, Argon2id password hashing, CSRF tokens, and strict HTTP security headers without heavy frameworks.</p>
+              <ul class="tech-list">
+                <li>PHP 8+</li>
+                <li>SQLite WAL</li>
+                <li>PDO</li>
+                <li>Argon2id</li>
+              </ul>
+            </div>
+            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">Explore prototypes →</a>
+          </article>
+
+          <article class="project-card" data-category="backend">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">release</span>
+              </div>
+              <h3>InstantChat Release Builds</h3>
+              <p>Open distribution channel and packaged release artifacts for the InstantChat messaging client, documenting checksums, version changelogs, and cross-device test notes.</p>
+              <ul class="tech-list">
+                <li>Android</li>
+                <li>Releases</li>
+                <li>Checksums</li>
+                <li>Docs</li>
+              </ul>
+            </div>
+            <a class="project-link" href="https://github.com/mak-skb-786/instantchat-release" target="_blank" rel="noopener noreferrer">Open instantchat-release →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Documentation &amp; CLI Quick-Start</h2>
+            <p class="section-desc">Reference commands for bootstrapping local developer tooling, verifying environment checksums, and running lightweight local test servers.</p>
+          </div>
+        </div>
+
+        <div class="docs-grid">
+          <div class="snippet-box">
+            <div class="snippet-head">
+              <span>01 · Bootstrap Local Linux Dev Environment</span>
+              <button class="copy-btn" data-copy="snippet-1">Copy</button>
+            </div>
+            <pre id="snippet-1"># Check core toolchain &amp; clone MDE HQ repos
+git --version &amp;&amp; sqlite3 --version &amp;&amp; php -v
+git clone https://github.com/mak-skb-786/instantchat-release.git
+cd instantchat-release &amp;&amp; ls -la</pre>
+          </div>
+
+          <div class="snippet-box">
+            <div class="snippet-head">
+              <span>02 · Serve Local Static / PHP Prototypes</span>
+              <button class="copy-btn" data-copy="snippet-2">Copy</button>
+            </div>
+            <pre id="snippet-2"># Run an isolated local test server on port 8080
+python3 -m http.server 8080 --bind 127.0.0.1
+
+# Or launch the PHP/SQLite auth prototype locally
+php -S 127.0.0.1:8080 -t public/</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Engineering Principles</h2>
+            <p class="section-desc">Every tool published under MDE HQ follows strict open-source and privacy-first standards.</p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3>Zero Telemetry &amp; Local First</h3>
+            <p>Browser utilities process images and documents strictly inside local memory with zero external analytics or third-party trackers.</p>
+          </div>
+          <div class="principle-card">
+            <h3>Minimal Dependencies</h3>
+            <p>Scripts target standard POSIX shells, vanilla Web APIs, and built-in language runtimes so projects stay auditable for years.</p>
+          </div>
+          <div class="principle-card">
+            <h3>Strictly Non-Commercial</h3>
+            <p>All repositories, documentation pages, and utilities are released purely for community software development and learning—with no ads or paid tiers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-meta">
+            <h2>Contact &amp; Maintainer Info</h2>
+            <p class="section-desc">
+              Maintained by <strong>Muhammad Asad</strong> (<code>mak-skb-786</code>). For bug reports, pull requests, or open-source collaboration, reach out via GitHub or email.
+            </p>
+            <p>
+              Email: <a href="mailto:asadkhsnskb786@gmail.com">asadkhsnskb786@gmail.com</a>
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:asadkhsnskb786@gmail.com" class="btn btn-primary">Email Maintainer</a>
+            <a href="https://github.com/mak-skb-786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub (@mak-skb-786)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; 2026 MDE HQ Open-Source Developer Lab · Muhammad Asad</span>
+      <span>MIT Licensed · Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.getAttribute('data-filter');
+
+          cards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (target === 'all' || cat === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-copy');
+          const el = document.getElementById(id);
+          if (!el) return;
+          try {
+            await navigator.clipboard.writeText(el.textContent.trim());
+            const prev = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+              btn.textContent = prev;
+            }, 1600);
+          } catch {
+            btn.textContent = 'Select manually';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
