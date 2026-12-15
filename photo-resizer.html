@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client-Side Photo Resizer &amp; KB Compressor — Muhammad Asad</title>
+  <meta name="description" content="Zero-upload client-side HTML5 Canvas photo resizer and target-KB compressor built by Muhammad Asad (mak-skb-786)." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #141c2c;
+      --elevated: #111827;
+      --border: #233046;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 1.65rem; margin-bottom: 0.35rem; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      align-items: center;
+    }
+    button, .dl-btn {
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-primary { background: var(--accent); color: #06101a; }
+    .btn-success { background: var(--accent-2); color: #06101a; text-decoration: none; }
+    .btn-success:hover { text-decoration: none; }
+    .status {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent-2);
+      margin-top: 0.85rem;
+    }
+    .preview-box {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      background: var(--elevated);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      min-height: 160px;
+      align-items: center;
+    }
+    .preview-box img { max-width: 100%; max-height: 360px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./index.html">← Back to Portfolio</a>
+      <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted);">100% Client-Side · HTML5 Canvas</span>
+    </div>
+
+    <h1>Client-Side Photo Resizer &amp; KB Compressor</h1>
+    <p class="sub">Zero-upload browser utility built by <strong>Muhammad Asad (@mak-skb-786)</strong> for resizing and compressing images to strict portal dimensions and file size limits locally on your device.</p>
+
+    <div class="panel">
+      <label for="fileInput">Select Image (PNG, JPG, WebP)</label>
+      <input id="fileInput" type="file" accept="image/*" />
+
+      <div class="grid">
+        <div>
+          <label for="widthInput">Target Width (px)</label>
+          <input id="widthInput" type="number" min="16" max="8000" value="400" />
+        </div>
+        <div>
+          <label for="heightInput">Target Height (px)</label>
+          <input id="heightInput" type="number" min="16" max="8000" value="500" />
+        </div>
+        <div>
+          <label for="targetKb">Max Size Limit (KB)</label>
+          <input id="targetKb" type="number" min="5" max="10000" value="50" />
+        </div>
+        <div>
+          <label for="formatSelect">Output Format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPEG (.jpg)</option>
+            <option value="image/webp">WebP (.webp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="processBtn" class="btn-primary" type="button">Resize &amp; Compress</button>
+        <a id="downloadLink" class="btn-success" style="display: none;" download="resized-photo.jpg">Download Output</a>
+      </div>
+      <div id="statusText" class="status"></div>
+    </div>
+
+    <div class="panel">
+      <label>Output Preview</label>
+      <div class="preview-box" id="previewBox">
+        <span style="color: var(--muted); font-size: 0.9rem;">Select an image and click "Resize &amp; Compress" to preview locally.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const fileInput = document.getElementById("fileInput");
+      const widthInput = document.getElementById("widthInput");
+      const heightInput = document.getElementById("heightInput");
+      const targetKbInput = document.getElementById("targetKb");
+      const formatSelect = document.getElementById("formatSelect");
+      const processBtn = document.getElementById("processBtn");
+      const downloadLink = document.getElementById("downloadLink");
+      const statusText = document.getElementById("statusText");
+      const previewBox = document.getElementById("previewBox");
+
+      let loadedImage = null;
+      let objectUrl = null;
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            loadedImage = img;
+            statusText.textContent = `Loaded original: ${img.width}x${img.height}px (${(file.size / 1024).toFixed(1)} KB)`;
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve) => canvas.toBlob(resolve, mime, quality));
+      }
+
+      processBtn.addEventListener("click", async () => {
+        if (!loadedImage) {
+          statusText.textContent = "Please choose an image file first.";
+          return;
+        }
+
+        const w = Math.max(16, parseInt(widthInput.value, 10) || 400);
+        const h = Math.max(16, parseInt(heightInput.value, 10) || 500);
+        const maxBytes = Math.max(5, parseInt(targetKbInput.value, 10) || 50) * 1024;
+        const mime = formatSelect.value;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(loadedImage, 0, 0, w, h);
+
+        let low = 0.1;
+        let high = 0.96;
+        let bestBlob = await canvasToBlob(canvas, mime, 0.92);
+
+        if (bestBlob && bestBlob.size > maxBytes) {
+          for (let i = 0; i < 8; i++) {
+            const mid = (low + high) / 2;
+            const candidate = await canvasToBlob(canvas, mime, mid);
+            if (!candidate) break;
+            if (candidate.size <= maxBytes) {
+              bestBlob = candidate;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+          if (bestBlob.size > maxBytes) {
+            bestBlob = await canvasToBlob(canvas, mime, low);
+          }
+        }
+
+        if (!bestBlob) {
+          statusText.textContent = "Could not encode image in this browser.";
+          return;
+        }
+
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(bestBlob);
+
+        const ext = mime === "image/webp" ? "webp" : "jpg";
+        downloadLink.href = objectUrl;
+        downloadLink.download = `resized-${w}x${h}.${ext}`;
+        downloadLink.style.display = "inline-flex";
+
+        previewBox.innerHTML = "";
+        const outImg = document.createElement("img");
+        outImg.src = objectUrl;
+        outImg.alt = "Resized output preview";
+        previewBox.appendChild(outImg);
+
+        statusText.textContent = `Output ready: ${w}x${h}px · ${(bestBlob.size / 1024).toFixed(1)} KB`;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
-# MDE HQ — Open-Source Developer Lab
+# Muhammad Asad (@mak-skb-786) — Developer Portfolio
 
-Public GitHub Pages site for **MDE HQ**, an open-source Linux automation, CLI tooling, client-side web utilities, and lightweight backend engineering collective maintained by Muhammad Asad (`@mak-skb-786`).
+Personal software developer portfolio hosted on GitHub Pages.
 
-- **Live Preview:** https://mak-skb-786.github.io
-- **Maintainer:** Muhammad Asad (`asadkhsnskb786@gmail.com`)
-- **License:** MIT
+- **Live Portfolio:** https://mak-skb-786.github.io
+- **Developer:** Muhammad Asad (`asadkhsnskb786@gmail.com`)
+- **Focus:** Full-Stack Web (PHP, Python/Flask, JS, Supabase, MySQL/SQLite), Native Android (Kotlin/Java), Linux Systems (Arch Linux / KDE Plasma / Hyprland), and Client-Side Browser Utilities.

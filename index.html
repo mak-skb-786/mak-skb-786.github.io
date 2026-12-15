@@ -3,60 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MDE HQ — Open-Source Developer Lab</title>
-  <meta name="description" content="MDE HQ is an open-source developer collective building Linux CLI automation, Arch/Hyprland dotfiles, client-side web utilities, and lightweight backend prototypes." />
-  <meta name="author" content="Muhammad Asad (mak-skb-786)" />
-  <meta property="og:title" content="MDE HQ — Open-Source Developer Lab" />
-  <meta property="og:description" content="Open-source Linux automation, Arch/Hyprland dotfiles, browser-side utilities, and lightweight web engineering." />
+  <title>Muhammad Asad (@mak-skb-786) — Full-Stack Web &amp; Android Developer</title>
+  <meta name="description" content="Personal developer portfolio of Muhammad Asad (mak-skb-786) — Full-Stack Web & Android Developer and Linux Systems Builder from Shikohabad, India." />
+  <meta name="author" content="Muhammad Asad" />
+  <meta property="og:title" content="Muhammad Asad — Full-Stack Web & Android Developer" />
+  <meta property="og:description" content="Full-stack web portals, native Android apps, Python automation & security tools, and client-side browser utilities." />
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #0b0f17;
+      --bg: #090d16;
       --bg-elevated: #111827;
-      --bg-card: #151e2e;
-      --border: #243047;
+      --bg-card: #141c2c;
+      --border: #233046;
       --border-hover: #38bdf8;
       --text: #e5e7eb;
       --text-muted: #9ca3af;
       --accent: #38bdf8;
       --accent-2: #34d399;
       --accent-soft: rgba(56, 189, 248, 0.12);
-      --code-bg: #070a10;
       --radius: 12px;
-      --max-w: 1120px;
+      --max-w: 1100px;
       --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.06), transparent 35%),
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.09), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.07), transparent 34%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .container {
       width: 100%;
@@ -65,12 +51,11 @@
       padding: 0 1.25rem;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 15, 23, 0.85);
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -88,21 +73,18 @@
       align-items: center;
       gap: 0.65rem;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text);
-      letter-spacing: 0.02em;
     }
 
-    .brand:hover {
-      text-decoration: none;
-    }
+    .brand:hover { text-decoration: none; }
 
     .brand-badge {
       display: inline-grid;
       place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #06101a;
       font-family: var(--font-mono);
@@ -113,7 +95,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 1.35rem;
     }
 
     nav a {
@@ -123,34 +105,30 @@
       transition: color 0.15s ease;
     }
 
-    nav a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
+    nav a:hover { color: var(--text); text-decoration: none; }
 
     .nav-cta {
-      padding: 0.45rem 0.9rem;
+      padding: 0.42rem 0.9rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text) !important;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
     }
 
-    .nav-cta:hover {
-      border-color: var(--accent);
-    }
+    .nav-cta:hover { border-color: var(--accent); }
 
-    /* Hero */
     .hero {
-      padding: 5rem 0 3.75rem;
+      padding: 4.75rem 0 3.75rem;
       border-bottom: 1px solid var(--border);
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.8rem;
+      gap: 0.55rem;
+      padding: 0.32rem 0.85rem;
       border-radius: 999px;
       background: var(--accent-soft);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -168,17 +146,24 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      font-size: clamp(2rem, 4.6vw, 3.25rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
-      max-width: 18ch;
+      max-width: 22ch;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-2);
       margin-bottom: 1.15rem;
     }
 
-    .hero-sub {
-      font-size: 1.1rem;
+    .hero-bio {
+      font-size: 1.06rem;
       color: var(--text-muted);
-      max-width: 62ch;
+      max-width: 66ch;
       margin-bottom: 2rem;
     }
 
@@ -186,7 +171,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.5rem;
     }
 
     .btn {
@@ -196,63 +181,51 @@
       padding: 0.72rem 1.2rem;
       border-radius: 9px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06101a;
-    }
-
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #06101a; }
     .btn-secondary {
       background: var(--bg-elevated);
       border-color: var(--border);
       color: var(--text);
     }
+    .btn-secondary:hover { border-color: var(--accent); }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-    }
-
-    .stats-grid {
+    .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
     }
 
-    .stat-card {
+    .meta-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.1rem;
     }
 
-    .stat-label {
+    .meta-label {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
-    .stat-val {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
+    .meta-val {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
       color: var(--text);
     }
 
-    /* Sections */
     section {
-      padding: 4rem 0;
+      padding: 3.75rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -262,34 +235,26 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.85rem;
     }
 
     h2 {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       letter-spacing: -0.015em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
-    .section-desc {
-      color: var(--text-muted);
-      max-width: 60ch;
-    }
+    .section-desc { color: var(--text-muted); max-width: 64ch; }
 
-    /* Filter tabs */
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .filter-btn {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      padding: 0.42rem 0.85rem;
+      font-size: 0.8rem;
+      padding: 0.42rem 0.82rem;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -302,10 +267,9 @@
       background: var(--accent-soft);
     }
 
-    /* Projects Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.25rem;
     }
 
@@ -321,26 +285,20 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .project-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-
-    .project-card.hidden {
-      display: none;
-    }
+    .project-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .project-card.hidden { display: none; }
 
     .project-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.6rem;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
     }
 
     .project-tag {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
       background: rgba(52, 211, 153, 0.12);
@@ -348,27 +306,36 @@
       border: 1px solid rgba(52, 211, 153, 0.25);
     }
 
-    .project-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.45rem;
+    .project-vis {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
+    .project-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .project-card p { color: var(--text-muted); font-size: 0.93rem; }
+
+    .challenge-note {
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: #cbd5e1;
     }
+
+    .challenge-note strong { color: var(--accent); font-weight: 600; }
 
     .tech-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.42rem;
       list-style: none;
       margin-top: 0.9rem;
     }
 
     .tech-list li {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       background: var(--bg);
       border: 1px solid var(--border);
@@ -376,93 +343,55 @@
       border-radius: 6px;
     }
 
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.35rem;
+    }
+
     .project-link {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.5rem;
     }
 
-    /* CLI Quick-Start */
-    .docs-grid {
+    .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .snippet-box {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .snippet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 1rem;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    pre {
-      padding: 1rem;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      line-height: 1.55;
-      color: #d1fae5;
-    }
-
-    /* Stack / Architecture */
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1.15rem;
     }
 
-    .principle-card {
+    .skill-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1.25rem;
     }
 
-    .principle-card h3 {
-      font-size: 1.03rem;
-      margin-bottom: 0.4rem;
-      color: var(--text);
+    .skill-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      font-family: var(--font-mono);
     }
 
-    .principle-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.15rem;
     }
 
-    /* Contact */
+    .highlight-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .highlight-card h3 { font-size: 1.03rem; margin-bottom: 0.4rem; }
+    .highlight-card p { color: var(--text-muted); font-size: 0.92rem; }
+
     .contact-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -475,17 +404,8 @@
       gap: 1.5rem;
     }
 
-    .contact-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
+    .contact-meta { display: flex; flex-direction: column; gap: 0.45rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
     footer {
       padding: 2rem 0 2.75rem;
@@ -502,12 +422,8 @@
     }
 
     @media (max-width: 720px) {
-      nav a:not(.nav-cta) {
-        display: none;
-      }
-      .hero {
-        padding: 3.5rem 0 2.75rem;
-      }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { padding: 3.4rem 0 2.75rem; }
     }
   </style>
 </head>
@@ -515,15 +431,16 @@
   <header>
     <div class="container nav-bar">
       <a href="#top" class="brand">
-        <span class="brand-badge">MDE</span>
-        <span>MDE HQ</span>
+        <span class="brand-badge">MA</span>
+        <span>Muhammad Asad</span>
       </a>
       <nav aria-label="Primary Navigation">
         <a href="#projects">Projects</a>
-        <a href="#quickstart">CLI Quick-Start</a>
-        <a href="#principles">Architecture</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">Engineering</a>
+        <a href="./photo-resizer.html">Live Tool</a>
         <a href="#contact">Contact</a>
-        <a href="https://github.com/mak-skb-786" class="nav-cta" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/mak-skb-786" class="nav-cta" target="_blank" rel="noopener noreferrer">@mak-skb-786</a>
       </nav>
     </div>
   </header>
@@ -533,34 +450,35 @@
       <div class="container">
         <div class="pill">
           <span class="pill-dot"></span>
-          <span>Open-Source Developer Lab · Non-Commercial</span>
+          <span>Shikohabad, Uttar Pradesh, India · @mak-skb-786</span>
         </div>
-        <h1>Minimal Linux Tooling, CLI Automation &amp; Web Utilities.</h1>
-        <p class="hero-sub">
-          <strong>MDE HQ</strong> is an independent open-source software collective maintained by Muhammad Asad (<code>mak-skb-786</code>). We build reproducible Arch/Hyprland workstation setups, client-side browser utilities, and zero-bloat backend prototypes.
+        <h1>Hi, I'm Muhammad Asad.</h1>
+        <p class="hero-role">Full-Stack Web &amp; Android Developer · Linux Systems Builder</p>
+        <p class="hero-bio">
+          I build full-stack web portals, native Android applications, security utilities, and Python automation tools from scratch. My coding style favors self-contained, zero-bloat architectures deployed on open-source and free-tier cloud infrastructure. I work primarily on a customized Arch Linux environment, focusing on practical utility, database-backed systems, and client-side browser tools.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Open-Source Projects</a>
-          <a href="#quickstart" class="btn btn-secondary">Read CLI Quick-Start</a>
-          <a href="https://github.com/mak-skb-786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
+          <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+          <a href="./photo-resizer.html" class="btn btn-secondary">Try Client-Side Photo Resizer</a>
+          <a href="https://github.com/mak-skb-786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Primary Focus</div>
-            <div class="stat-val">Linux &amp; CLI Tooling</div>
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">Primary Stack</div>
+            <div class="meta-val">PHP · Python · Kotlin · JS</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Web Engineering</div>
-            <div class="stat-val">Client-Side &amp; SQLite</div>
+          <div class="meta-card">
+            <div class="meta-label">Databases &amp; BaaS</div>
+            <div class="meta-val">MySQL · SQLite · Supabase · Firebase</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Licensing</div>
-            <div class="stat-val">100% Open Source (MIT)</div>
+          <div class="meta-card">
+            <div class="meta-label">Workstation</div>
+            <div class="meta-val">Arch Linux (KDE Plasma / Hyprland)</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Maintainer</div>
-            <div class="stat-val">@mak-skb-786</div>
+          <div class="meta-card">
+            <div class="meta-label">Experience</div>
+            <div class="meta-val">4+ Years Digital Systems · ADCA</div>
           </div>
         </div>
       </div>
@@ -570,166 +488,253 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Open-Source Projects</h2>
-            <p class="section-desc">Focused software modules built for speed, offline reliability, and clean maintainability.</p>
+            <h2>Featured Software Projects</h2>
+            <p class="section-desc">Real applications, backend portals, security utilities, and automation scripts I have designed and shipped.</p>
           </div>
-          <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="linux">Linux / CLI</button>
-            <button class="filter-btn" data-filter="web">Web Utilities</button>
-            <button class="filter-btn" data-filter="backend">Backend / Mobile</button>
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All (6)</button>
+            <button class="filter-btn" data-filter="web">Web &amp; Backend</button>
+            <button class="filter-btn" data-filter="android">Android</button>
+            <button class="filter-btn" data-filter="security">Linux &amp; Security</button>
+            <button class="filter-btn" data-filter="tools">Utilities &amp; Bots</button>
           </div>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card" data-category="linux">
+          <article class="project-card" data-category="android web">
             <div>
               <div class="project-top">
-                <span class="project-tag">linux / cli</span>
+                <span class="project-tag">android / backend</span>
+                <span class="project-vis">Public Releases</span>
               </div>
-              <h3>Arch &amp; Hyprland Dotfiles</h3>
-              <p>Modular Wayland desktop configuration featuring Hyprland keybindings, Waybar status scripts, systemd user services, and automated Arch Linux post-install shell provisioning.</p>
+              <h3>InstantChat</h3>
+              <p>Instagram-inspired social networking and real-time messaging Android application connecting a native Kotlin/Java client to custom PHP/MySQL APIs, Supabase PostgreSQL clusters, and Firebase Realtime call signaling.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Designed REST-style backend endpoints and multi-service real-time state sync across user profiles, posts, reels, stories, and direct message threads.</p>
               <ul class="tech-list">
-                <li>Bash</li>
-                <li>Hyprland</li>
-                <li>Wayland</li>
-                <li>systemd</li>
+                <li>Kotlin</li>
+                <li>Java</li>
+                <li>Android Studio</li>
+                <li>PHP &amp; MySQL</li>
+                <li>Supabase</li>
+                <li>Firebase</li>
               </ul>
             </div>
-            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">Browse repositories →</a>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/mak-skb-786/instantchat-release" target="_blank" rel="noopener noreferrer">View instantchat-release →</a>
+            </div>
           </article>
 
           <article class="project-card" data-category="web">
             <div>
               <div class="project-top">
-                <span class="project-tag">web utilities</span>
+                <span class="project-tag">web / backend</span>
+                <span class="project-vis">Private Codebase</span>
               </div>
-              <h3>Browser-Based Image &amp; PDF Utilities</h3>
-              <p>Zero-upload client-side toolkit that runs entirely in the browser using Canvas APIs and Web Workers for lossless image resizing, WebP/PNG conversion, and local PDF page manipulation.</p>
+              <h3>Learn At Least One (LALO) Portal</h3>
+              <p>Test-based certification web portal where candidates register, complete assessments, and earn verifiable digital certificates backed by an admin dashboard and public QR-code validation.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Built relational schemas linking assessment attempts to unique certificate IDs and tamper-evident QR verification endpoints isolated from study content.</p>
+              <ul class="tech-list">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>HTML5 / CSS3</li>
+                <li>JavaScript</li>
+                <li>QR Verification</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="security">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">security / linux</span>
+                <span class="project-vis">Local Arch Utility</span>
+              </div>
+              <h3>Musk-Bridge</h3>
+              <p>Local web security header scanner built and operated on Arch Linux that inspects target URLs for missing or misconfigured HTTP security headers, evaluates posture, and stores audit history locally.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Handled HTTP response inspection reliably across varied server configurations with persistent SQLite scan logging and comparison UI.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Flask</li>
+                <li>SQLite</li>
+                <li>HTTP Headers</li>
+                <li>Arch Linux</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web tools">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">web / automation</span>
+                <span class="project-vis">Operational System</span>
+              </div>
+              <h3>CSC Customer &amp; Family CRM + Work Tree</h3>
+              <p>Client and household record management system for Common Service Centre (CSC) workflows tracking income, domicile, PAN, ration card, and scholarship applications with automated WhatsApp status alerts.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Modeled linked family-member hierarchies ("Work Tree") under primary household accounts with status-change triggers for outbound WhatsApp notifications.</p>
+              <ul class="tech-list">
+                <li>Supabase (PostgreSQL)</li>
+                <li>JavaScript</li>
+                <li>HTML / CSS</li>
+                <li>WhatsApp Triggers</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="tools web">
+            <div>
+              <div class="project-top">
+                <span class="project-tag">client-side utility</span>
+                <span class="project-vis">Live Browser Demo</span>
+              </div>
+              <h3>Client-Side Photo Resizer &amp; Dual-Side ID Merger</h3>
+              <p>Two zero-upload, single-file browser utilities built for online form submissions: a precise Photo Resizer targeting exact pixel dimensions and KB limits, and an ID Card Merger combining front/back scans onto one layout.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Implemented iterative JPEG/WebP quality compression targeting strict KB thresholds and dual-image Canvas alignment completely offline in the browser.</p>
               <ul class="tech-list">
                 <li>HTML5 Canvas</li>
-                <li>JavaScript</li>
-                <li>Web Workers</li>
-                <li>Zero-Server</li>
+                <li>Vanilla JavaScript</li>
+                <li>Single-File HTML</li>
+                <li>Zero-Upload</li>
               </ul>
             </div>
-            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">View source on GitHub →</a>
+            <div class="project-links">
+              <a class="project-link" href="./photo-resizer.html">Open Live Photo Resizer →</a>
+            </div>
           </article>
 
-          <article class="project-card" data-category="backend">
+          <article class="project-card" data-category="tools security">
             <div>
               <div class="project-top">
-                <span class="project-tag">backend</span>
+                <span class="project-tag">automation / cli</span>
+                <span class="project-vis">Personal Daemon</span>
               </div>
-              <h3>PHP &amp; SQLite Auth Prototypes</h3>
-              <p>Lightweight, single-binary-friendly authentication templates using PHP PDO with SQLite WAL mode, Argon2id password hashing, CSRF tokens, and strict HTTP security headers without heavy frameworks.</p>
+              <h3>Telegram Remote PC Control &amp; Screen Alert Bot</h3>
+              <p>Background Python daemon triggered at boot via Task Scheduler that links a desktop workstation to a private Telegram bot, sending live screen alerts and executing authenticated remote power-control actions.</p>
+              <p class="challenge-note"><strong>Solved:</strong> Configured persistent headless startup execution and strict chat-ID command authorization so only verified owners can trigger system power states.</p>
               <ul class="tech-list">
-                <li>PHP 8+</li>
-                <li>SQLite WAL</li>
-                <li>PDO</li>
-                <li>Argon2id</li>
+                <li>Python</li>
+                <li>Telegram Bot API</li>
+                <li>Task Scheduler</li>
+                <li>Chat-ID Auth</li>
               </ul>
             </div>
-            <a class="project-link" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">Explore prototypes →</a>
-          </article>
-
-          <article class="project-card" data-category="backend">
-            <div>
-              <div class="project-top">
-                <span class="project-tag">release</span>
-              </div>
-              <h3>InstantChat Release Builds</h3>
-              <p>Open distribution channel and packaged release artifacts for the InstantChat messaging client, documenting checksums, version changelogs, and cross-device test notes.</p>
-              <ul class="tech-list">
-                <li>Android</li>
-                <li>Releases</li>
-                <li>Checksums</li>
-                <li>Docs</li>
-              </ul>
-            </div>
-            <a class="project-link" href="https://github.com/mak-skb-786/instantchat-release" target="_blank" rel="noopener noreferrer">Open instantchat-release →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickstart">
+    <section id="skills">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Documentation &amp; CLI Quick-Start</h2>
-            <p class="section-desc">Reference commands for bootstrapping local developer tooling, verifying environment checksums, and running lightweight local test servers.</p>
+            <h2>Technical Skills &amp; Stack</h2>
+            <p class="section-desc">Languages, databases, platforms, and systems tooling used across my web, mobile, and Linux projects.</p>
           </div>
         </div>
 
-        <div class="docs-grid">
-          <div class="snippet-box">
-            <div class="snippet-head">
-              <span>01 · Bootstrap Local Linux Dev Environment</span>
-              <button class="copy-btn" data-copy="snippet-1">Copy</button>
-            </div>
-            <pre id="snippet-1"># Check core toolchain &amp; clone MDE HQ repos
-git --version &amp;&amp; sqlite3 --version &amp;&amp; php -v
-git clone https://github.com/mak-skb-786/instantchat-release.git
-cd instantchat-release &amp;&amp; ls -la</pre>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>01 · Languages</h3>
+            <ul class="tech-list">
+              <li>PHP</li>
+              <li>Python</li>
+              <li>Java</li>
+              <li>Kotlin</li>
+              <li>JavaScript</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>SQL</li>
+              <li>C# (Unity)</li>
+            </ul>
           </div>
 
-          <div class="snippet-box">
-            <div class="snippet-head">
-              <span>02 · Serve Local Static / PHP Prototypes</span>
-              <button class="copy-btn" data-copy="snippet-2">Copy</button>
-            </div>
-            <pre id="snippet-2"># Run an isolated local test server on port 8080
-python3 -m http.server 8080 --bind 127.0.0.1
+          <div class="skill-card">
+            <h3>02 · Mobile &amp; Frontend</h3>
+            <ul class="tech-list">
+              <li>Android Studio</li>
+              <li>Native Android UI</li>
+              <li>HTML5 Canvas API</li>
+              <li>Vanilla JS</li>
+              <li>Responsive CSS</li>
+              <li>Single-File Web Apps</li>
+            </ul>
+          </div>
 
-# Or launch the PHP/SQLite auth prototype locally
-php -S 127.0.0.1:8080 -t public/</pre>
+          <div class="skill-card">
+            <h3>03 · Backend, DB &amp; Cloud</h3>
+            <ul class="tech-list">
+              <li>MySQL</li>
+              <li>SQLite</li>
+              <li>Flask</li>
+              <li>Supabase (PostgreSQL)</li>
+              <li>Firebase</li>
+              <li>Cloudflare DNS</li>
+              <li>GitHub Pages</li>
+              <li>Hugging Face Spaces</li>
+              <li>cPanel / FreeDNS</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>04 · Linux, Security &amp; Tools</h3>
+            <ul class="tech-list">
+              <li>Arch Linux</li>
+              <li>KDE Plasma</li>
+              <li>Hyprland</li>
+              <li>Git &amp; GitHub</li>
+              <li>VS Code</li>
+              <li>HTTP Security Auditing</li>
+              <li>QR Verification</li>
+              <li>Unity 6 &amp; Blender</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="principles">
+    <section id="about">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Engineering Principles</h2>
-            <p class="section-desc">Every tool published under MDE HQ follows strict open-source and privacy-first standards.</p>
+            <h2>Engineering Approach</h2>
+            <p class="section-desc">How I design, host, and maintain practical software systems.</p>
           </div>
         </div>
 
-        <div class="principles-grid">
-          <div class="principle-card">
-            <h3>Zero Telemetry &amp; Local First</h3>
-            <p>Browser utilities process images and documents strictly inside local memory with zero external analytics or third-party trackers.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Minimal Dependencies</h3>
-            <p>Scripts target standard POSIX shells, vanilla Web APIs, and built-in language runtimes so projects stay auditable for years.</p>
-          </div>
-          <div class="principle-card">
-            <h3>Strictly Non-Commercial</h3>
-            <p>All repositories, documentation pages, and utilities are released purely for community software development and learning—with no ads or paid tiers.</p>
-          </div>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <h3>Arch Linux Daily Driver</h3>
+            <p>Work primarily on a customized Arch Linux setup (Intel i5-6500, KDE Plasma, with hands-on Wayland/Hyprland testing), strong in OS troubleshooting and CLI workflows.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Zero-Budget Infrastructure</h3>
+            <p>Ship database-backed applications by combining Supabase, Firebase, Cloudflare routing, FreeDNS, GitHub Pages, and lightweight PHP/Flask servers without heavy paid dependencies.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Real-World Operational Tooling</h3>
+            <p>Build software that solves concrete everyday bottlenecks—from CSC family document CRMs and QR verification portals to offline form photo tools—backed by 4+ years of digital service operations and an ADCA credential.</p>
+          </article>
+          <article class="highlight-card">
+            <h3>Self-Contained Architecture</h3>
+            <p>Favor clean, dependency-light codebases—such as single-file HTML5 Canvas utilities and straightforward SQLite/PHP/Flask services—that remain easy to audit and maintain.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" style="border-bottom: none;">
       <div class="container">
         <div class="contact-panel">
           <div class="contact-meta">
-            <h2>Contact &amp; Maintainer Info</h2>
-            <p class="section-desc">
-              Maintained by <strong>Muhammad Asad</strong> (<code>mak-skb-786</code>). For bug reports, pull requests, or open-source collaboration, reach out via GitHub or email.
-            </p>
-            <p>
-              Email: <a href="mailto:asadkhsnskb786@gmail.com">asadkhsnskb786@gmail.com</a>
+            <h2>Get in Touch</h2>
+            <p class="section-desc">Open to software development collaborations, Android/web engineering discussions, and open-source work.</p>
+            <p style="font-family: var(--font-mono); font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+              Developer: <strong style="color: var(--text);">Muhammad Asad</strong> (<code>mak-skb-786</code>) · Shikohabad, Uttar Pradesh, India
             </p>
           </div>
           <div class="contact-links">
-            <a href="mailto:asadkhsnskb786@gmail.com" class="btn btn-primary">Email Maintainer</a>
-            <a href="https://github.com/mak-skb-786" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub (@mak-skb-786)</a>
+            <a class="btn btn-primary" href="mailto:asadkhsnskb786@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://github.com/mak-skb-786" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/mak-skb-786/instantchat-release" target="_blank" rel="noopener noreferrer">InstantChat Releases</a>
           </div>
         </div>
       </div>
@@ -738,49 +743,33 @@ php -S 127.0.0.1:8080 -t public/</pre>
 
   <footer>
     <div class="container footer-row">
-      <span>&copy; 2026 MDE HQ Open-Source Developer Lab · Muhammad Asad</span>
-      <span>MIT Licensed · Hosted on GitHub Pages</span>
+      <span>© <span id="year">2026</span> Muhammad Asad (@mak-skb-786). Personal Developer Portfolio.</span>
+      <span>Built with semantic HTML, CSS &amp; vanilla JavaScript.</span>
     </div>
   </footer>
 
   <script>
     (function () {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.project-card');
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          const target = btn.getAttribute('data-filter');
+      const buttons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".project-card");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
 
           cards.forEach((card) => {
-            const cat = card.getAttribute('data-category');
-            if (target === 'all' || cat === target) {
-              card.classList.remove('hidden');
+            const cats = (card.getAttribute("data-category") || "").split(/\s+/);
+            if (filter === "all" || cats.includes(filter)) {
+              card.classList.remove("hidden");
             } else {
-              card.classList.add('hidden');
+              card.classList.add("hidden");
             }
           });
-        });
-      });
-
-      const copyButtons = document.querySelectorAll('.copy-btn');
-      copyButtons.forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = btn.getAttribute('data-copy');
-          const el = document.getElementById(id);
-          if (!el) return;
-          try {
-            await navigator.clipboard.writeText(el.textContent.trim());
-            const prev = btn.textContent;
-            btn.textContent = 'Copied!';
-            setTimeout(() => {
-              btn.textContent = prev;
-            }, 1600);
-          } catch {
-            btn.textContent = 'Select manually';
-          }
         });
       });
     })();
